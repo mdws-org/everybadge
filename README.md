@@ -19,6 +19,8 @@ The archive is on IPFS. These roots are the whole of it:
 - thumbnails - `bafybeidyhc2wvzhuvvcvzvsm5cca3jdj32ev4aejaveav4bxvmeddmucke`
 - animated re-encodes - `bafybeibwodt254seymig7cbemxwgj4e5lztui3ccz6ypboafyl5i2ptn4a`
 
+A fifth root, `bafybeibbt3cl6uyakmoq3aukbq6xwwjg5d7fpjxlk3uciywqixgwpoejam`, holds the artwork again as 128 pixel AVIF files (0.55 GB), named `<xx>/<sha256>.avif` by the SHA-256 of the original. It is a convenience copy and not needed to recover the archive.
+
 If you run IPFS, pinning the metadata root is the single most useful thing you can do. It is 145 MB and it is the copy that does not depend on anyone's server staying up.
 
 ## The site
