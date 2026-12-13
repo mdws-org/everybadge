@@ -8,6 +8,7 @@
   --line: #ddd;
   --tile: #f3f3f3;
   --link: #0b57d0;
+  --bad: #b3261e;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -18,6 +19,7 @@
     --line: #2a2a2a;
     --tile: #141414;
     --link: #8ab4f8;
+    --bad: #f2b8b5;
   }
 }
 
@@ -106,12 +108,31 @@ button {
   border: 1px solid var(--line); border-radius: 4px; padding: .6rem 1.25rem; cursor: pointer;
 }
 button:active { border-color: var(--mute); }
+button:disabled { opacity: .5; cursor: default; }
+
+/* /base/: the sponsor page. */
+.mute { color: var(--mute); }
+.small { font-size: .875rem; }
+.err { color: var(--bad); }
+button.go { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.pick { display: flex; gap: .5rem; flex-wrap: wrap; margin: .75rem 0; }
+.pick button[aria-pressed=true] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+.box { border: 1px solid var(--line); border-radius: 4px; padding: .9rem 1rem; margin: 1rem 0; }
+.box p:first-child { margin-top: 0; }
+.box p:last-child { margin-bottom: 0; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0 0 .75rem; font-size: .95rem; }
+.kv dt { color: var(--mute); }
+.kv dd { margin: 0; overflow-wrap: anywhere; }
+.steps { padding-left: 1.25rem; margin: .5rem 0; }
+.steps li { margin: .25rem 0; overflow-wrap: anywhere; }
+.steps li.done { color: var(--mute); }
+#daddr { display: block; overflow-wrap: anywhere; margin-bottom: .5rem; }
 
 @media (hover: hover) and (pointer: fine) {
   a:hover { text-decoration: underline; }
   .card:hover { text-decoration: none; }
   .card:hover .nm { text-decoration: underline; }
-  button:hover { border-color: var(--mute); }
+  button:not(:disabled):hover { border-color: var(--mute); }
 }
 
 /* Nothing moves while the page fills in.

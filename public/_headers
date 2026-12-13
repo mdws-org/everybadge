@@ -24,6 +24,9 @@
 /app.js
   Cache-Control: public, max-age=3600
 
+/base.js
+  Cache-Control: public, max-age=3600
+
 /style.css
   Cache-Control: public, max-age=3600
 
