@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Put badges on chain - EveryBadge</title>
+<meta name="description" content="Pay the gas that stores the next POAP badges of the EveryBadge archive on Base, straight from your own wallet.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://everybadge.org/base/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23888'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script src="/base.js" defer></script>
+</head>
+<body>
+<header class="head">
+  <a class="brand" href="/">EveryBadge</a>
+  <nav>
+    <a href="/#about">About</a>
+    <a href="/#mirror">Mirror it</a>
+    <a href="https://github.com/mdws-org/everybadge">Source</a>
+  </nav>
+</header>
+
+<main class="prose">
+  <h1>Put badges on chain</h1>
+  <p class="lede">EveryBadge keeps a small copy of every minted POAP badge on Base. Storing one costs gas. You can pay the gas for the next badges in line, straight from your own wallet.</p>
+  <p><a href="https://8453-e1fd391586017153748bf782aff4d6cc984ac3f3-0.abxfs.app/">See the badges that are on chain so far</a></p>
+  <p class="small mute" id="net"></p>
+
+  <div class="box small">
+    <p><strong>What happens when you confirm.</strong> Your wallet sends transactions to two ABX FS storage contracts on <span class="netname">Base</span>. Each one stores badge files and nothing else. You pay only the network gas: no payment goes to EveryBadge or anyone else, and no token is moved or approved.</p>
+    <p>Stored data is public and permanent, and a confirmed transaction cannot be undone. The badges join the on-chain page when the daily job publishes their batch.</p>
+  </div>
+
+  <p id="closed" class="mute" hidden>Sponsoring is not open yet.</p>
+  <section id="app" hidden>
+    <p><button id="connect" class="go">Connect wallet</button> <span id="acct" class="small mute"></span></p>
+    <div id="choose" hidden>
+      <h2>How many badges?</h2>
+      <div class="pick" role="group" aria-label="How many badges">
+        <button data-n="10" aria-pressed="false">10 badges</button>
+        <button data-n="50" aria-pressed="false">50 badges</button>
+        <button data-n="100" aria-pressed="false">100 badges</button>
+      </div>
+      <div id="quote" class="box" hidden>
+        <dl class="kv">
+          <dt>Badges</dt><dd id="qn"></dd>
+          <dt>Confirmations</dt><dd id="qtx"></dd>
+          <dt>Gas, about</dt><dd id="qcost"></dd>
+        </dl>
+        <p class="small mute">The estimate uses the current gas price and leaves out Base's small data fee. Your wallet shows the exact fee before each confirmation.</p>
+        <p><button id="start" class="go">Store them</button></p>
+      </div>
+    </div>
+    <ol id="steps" class="steps"></ol>
+    <p id="msg" role="status" class="small"></p>
+  </section>
+
+  <section id="donate" hidden>
+    <h2>Or send ETH</h2>
+    <p class="mute">If you would rather not connect a wallet, send ETH on Base to this address. A daily job spends it on storing the next badges in line, and on nothing else.</p>
+    <p><code id="daddr"></code> <button id="dcopy" class="small">Copy</button></p>
+    <p class="small mute">Base only. This is a donation: it cannot be refunded, and ETH sent on another network may be lost. About 1 cent of gas stores one badge.</p>
+  </section>
+</main>
+</body>
+</html>
