@@ -310,7 +310,9 @@
         };
     });
 
-    fetch(DATA + 'status.json', { cache: 'no-store' }).then((r) => r.json()).then((s) => {
+    /* The data host's edge caches JSON by address for an hour; a per-minute query string makes
+       each minute's request a new address, so opening or closing shows within a minute. */
+    fetch(DATA + 'status.json?m=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then((r) => r.json()).then((s) => {
         const int = (v) => Number.isInteger(v) && v >= 0 && v < 2000;
         if (!int(s.from) || !int(s.to) || s.to < s.from || s.to - s.from > 60) throw new Error('bad status');
         status = { from: s.from, to: s.to };
