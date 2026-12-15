@@ -41,7 +41,9 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
 
 .head, .foot {
   display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-  padding: .75rem 1.25rem;
+  /* The header's and footer's contents line up with main's column: 72rem
+     wide and centred, inset by main's own 1.25rem. */
+  padding: .75rem max(1.25rem, calc((100% - 72rem) / 2 + 1.25rem));
   border-bottom: 1px solid var(--line);
   font-size: .9rem;
 }
