@@ -356,7 +356,7 @@
     /* --------------------------------------------------------- home grid */
     /* Newest first: shard numbers descend, rows within a shard descend. The
        cursor is (shardNo, offset-from-end) so "Show more" is stateless. */
-    var home = { shards: null, si: 0, off: 0, busy: false };
+    var home = { shards: null, si: 0, off: 0, busy: false, top: null, ti: 0 };
     var homeFill = null;          // promise for the batch currently filling
     /* Same class of bug renderHits had: these two also build DOM across async
        fetches and append later. A search landing mid-fill would drop 60 home
@@ -371,8 +371,11 @@
         homeGen++; renderGen++;
         home.busy = false;
         grid.textContent = '';
-        home.si = 0; home.off = 0;
+        home.si = 0; home.off = 0; home.top = null; home.ti = 0;
         more.hidden = true;
+        /* The default view is the most minted, from top.json; newest first
+           walks the browse shards. */
+        if (readQuery().sort === 'mints') return topReset();
         return manifest().then(function (m) {
             home.shards = m.shards.slice().reverse();
             $('count').textContent = fmt(m.events);
@@ -383,7 +386,35 @@
             status.textContent = 'The archive index did not load. ' + e.message;
         });
     }
+    /* public/top.json (scripts/build-top.py): the 600 most-minted rows in
+       display order, with the cindex entry of each, so the first view needs
+       neither the search index nor any cindex shard. */
+    function topReset() {
+        var gen = homeGen;
+        manifest().then(function (m) { $('count').textContent = fmt(m.events); gotManifest(m); }, function () {});
+        homeFill = getJSON('/top.json').then(function (t) {
+            if (gen !== homeGen) return;
+            home.top = t;
+            status.textContent = 'The ' + fmt(t.rows.length) + ' most minted of ' + fmt(t.events) +
+                ' events. Search, or pick a year or country, to see the rest.';
+            return homeMore();
+        }, function (e) {
+            if (gen === homeGen) status.textContent = 'The archive index did not load. ' + e.message;
+        });
+        return homeFill;
+    }
+    function topMore(userAsked) {
+        var t = home.top, rows = t.rows.slice(home.ti, home.ti + PAGE), frag = document.createDocumentFragment();
+        rows.forEach(function (r) { frag.appendChild(tile(r, t.ci)); });
+        home.ti += rows.length;
+        var firstNew = frag.firstChild;
+        grid.appendChild(frag);
+        more.hidden = home.ti >= t.rows.length;
+        more.disabled = false;
+        if (userAsked && firstNew && firstNew.scrollIntoView) firstNew.scrollIntoView({ block: 'start' });
+    }
     function homeMore(userAsked) {
+        if (home.top) return topMore(userAsked);
         if (home.busy || !home.shards || home.si >= home.shards.length) return;
         var gen = ++homeGen;
         home.busy = true; more.disabled = true;
@@ -477,18 +508,19 @@
             text: q.value.trim(),
             year: yearSel.value,
             country: countrySel.value,
-            sort: sortSel.value === 'mints' ? 'mints' : '',
+            sort: sortSel.value === 'new' ? '' : 'mints',
             inDesc: descBox.checked
         };
     }
     /* The address-bar form of a query, '/' when nothing is set. Each part is
-       carried only when it differs from the default. */
+       carried only when it differs from the default; most minted is the
+       default order, so only newest first is written (&s=new). */
     function searchURL(s) {
-        if (!s.text && !s.year && !s.country && !s.sort && !s.inDesc) return '/';
+        if (!s.text && !s.year && !s.country && s.sort === 'mints' && !s.inDesc) return '/';
         return '/?q=' + encodeURIComponent(s.text) +
             (s.year ? '&y=' + encodeURIComponent(s.year) : '') +
             (s.country ? '&c=' + encodeURIComponent(s.country) : '') +
-            (s.sort ? '&s=' + s.sort : '') +
+            (s.sort ? '' : '&s=new') +
             (s.inDesc ? '&d=1' : '');
     }
     /* Display order: newest (highest id) first, or most minted first with
@@ -709,15 +741,15 @@
 
     function runSearch() {
         var s = readQuery();
-        /* Most minted is a search even with nothing typed: it ranks the whole
-           index. */
-        var home = !s.text && !s.year && !s.country && !s.sort;
+        /* With nothing typed or picked, either order is a home grid: most
+           minted from top.json, newest first from the browse shards. */
+        var home = !s.text && !s.year && !s.country;
         /* The address bar follows every change to the form, the checkbox
            included, even when the grid has nothing to redraw. */
         history.replaceState(null, '', searchURL(s));
         /* The home grid is one state whatever the checkbox says, so its key
            is '' and ticking the box over it redraws nothing. */
-        var key = home ? '' : [s.text, s.year, s.country, s.sort, s.inDesc ? 'd' : ''].join('\n');
+        var key = home ? (s.sort ? '' : 'new') : [s.text, s.year, s.country, s.sort, s.inDesc ? 'd' : ''].join('\n');
         if (key === lastQuery) return;
         lastQuery = key;
         if (home) { status.textContent = ''; return homeReset(); }
@@ -1162,9 +1194,9 @@
         showHome();
         var p = new URLSearchParams(location.search);
         var qs = p.get('q') || '', ys = p.get('y') || '', cs = p.get('c') || '';
-        var sorted = p.get('s') === 'mints', inDesc = p.get('d') === '1';
-        if (qs || ys || cs || sorted || inDesc) {
-            sortSel.value = sorted ? 'mints' : '';
+        var newest = p.get('s') === 'new', inDesc = p.get('d') === '1';
+        sortSel.value = newest ? 'new' : '';
+        if (qs || ys || cs || newest || inDesc) {
             descBox.checked = inDesc;
             /* The year and country <select>s are filled from the manifest,
                which may not have arrived yet on a cold deep link. Setting
