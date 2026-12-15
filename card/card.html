@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card</title>
+<!--
+Source of public/card-1.png, the image every page names in og:image.
+
+The badges are archived thumbnails (data.everybadge.org/thumb/), one event per
+year: 2018 DevCon4 (6), 2019 Dappcon 2019 (43), 2020 Ethereum 2.0 Serenity
+Launch (553), 2021 POAP x Rocket Pool: Crossover Celebration (8979), 2022 New
+Gecko NFT (82715), 2023 ETHDenver 2023 (103093), 2024 AppliedPrimate Alpha Test
+(174990), 2025 EFP Early 2025 (183182), 2026 2026 Bankless Badge (221093). They
+were picked from each year's most-minted events for artwork that reads on black.
+
+Render: serve the repository root over HTTP, open /card/card.html in a 1200 x 630
+viewport at device scale factor 2, and save a screenshot (2400 x 1260) as
+public/card-1.png.
+
+X prints the page title over the bottom-left corner, so nothing is placed there.
+A changed card gets a new file name (card-2.png), because X and the message apps
+keep the image they fetched first for a URL.
+-->
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: #000; color: #e8e8e8;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.t { position: absolute; left: 72px; top: 118px; }
+h1 { font-size: 92px; font-weight: 650; letter-spacing: -.02em; line-height: 1; }
+p { margin-top: 26px; font-size: 38px; line-height: 1.3; color: #9a9a9a; }
+.row { position: absolute; left: -36px; top: 372px; display: flex; gap: 24px; }
+.row img { display: block; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; background: #141414; }
+</style>
+</head>
+<body>
+<div class="t"><h1>Every POAP badge.</h1><p>197,605 events, 2018 to 2026, archived on IPFS.</p></div>
+<div class="row">
+<img src="badges/6.webp" alt="">
+<img src="badges/43.webp" alt="">
+<img src="badges/553.webp" alt="">
+<img src="badges/8979.webp" alt="">
+<img src="badges/82715.webp" alt="">
+<img src="badges/103093.webp" alt="">
+<img src="badges/174990.webp" alt="">
+<img src="badges/183182.webp" alt="">
+<img src="badges/221093.webp" alt="">
+</div>
+</body>
+</html>
