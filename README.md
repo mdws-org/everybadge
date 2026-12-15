@@ -35,6 +35,10 @@ Deployed as a Cloudflare Worker with static assets (`wrangler.jsonc`, `worker.js
 
 Local development: `python3 ~/Projects/everybadge-build/devserve.py` serves the shell against a local copy of the index.
 
+## Link preview card
+
+`public/card-1.png` is the image every page names in `og:image`; the Worker rewrites the title, description and URL of each event page and leaves the image. Its source is `card/card.html`, with the badge thumbnails it shows in `card/badges/`; the render steps are in a comment at its top. A changed card gets a new file name, because X and the message apps keep the image they fetched first for a URL.
+
 ## Two things the data will tell you that look like bugs
 
 Two events have no name in POAP's own metadata (81 and 146588); they show as "(untitled)". Ninety-five events carry years outside 2018-2026 - organiser typos like 985 and 3463 - and are shown as entered. Nothing in the archive is corrected.
