@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Every POAP badge. 197,605 events, 2018 to 2026, archived on IPFS. A row of nine badges, one from each year.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23888'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Ccircle%20cx='8'%20cy='8'%20r='7'%20fill='none'%20stroke='%23888'%20stroke-width='1.5'/%3E%3Ccircle%20cx='8'%20cy='8'%20r='3'%20fill='%23888'/%3E%3C/svg%3E">
 <!-- The data origin cannot be reached until app.js parses and runs; the
      TCP+TLS handshake to it measures ~205 ms. crossorigin is required because
      the JSON is fetched with CORS, which uses the anonymous connection pool -
@@ -90,12 +90,12 @@
   <section id="mirror" class="prose">
     <h2>Mirror it</h2>
     <p>The archive is on IPFS. These four roots are the whole of it. If only this page survives, they are enough to recover everything:</p>
-    <pre class="roots">metadata     bafybeif5yj2ywl3eci7dvsvisvqybjjglgujrkvofh2i4u4wasvslktnoe   145 MB
+    <pre class="roots" tabindex="0">metadata     bafybeif5yj2ywl3eci7dvsvisvqybjjglgujrkvofh2i4u4wasvslktnoe   145 MB
 artwork      bafybeiccw6agfdwyezhaossnesw2ftzsycf3d6tljgkh4qdxy547twzi5y   194 GB
 thumbnails   bafybeidyhc2wvzhuvvcvzvsm5cca3jdj32ev4aejaveav4bxvmeddmucke   4.4 GB
 animations   bafybeibwodt254seymig7cbemxwgj4e5lztui3ccz6ypboafyl5i2ptn4a   47 MB</pre>
     <p>A fifth root holds the artwork again as 128 pixel AVIF files, 0.55 GB in all, small enough to keep on a laptop. It is a convenience copy: the four roots above are still the archive.</p>
-    <pre class="roots">128px avif   bafybeibbt3cl6uyakmoq3aukbq6xwwjg5d7fpjxlk3uciywqixgwpoejam   0.55 GB</pre>
+    <pre class="roots" tabindex="0">128px avif   bafybeibbt3cl6uyakmoq3aukbq6xwwjg5d7fpjxlk3uciywqixgwpoejam   0.55 GB</pre>
     <p>With <a href="https://docs.ipfs.tech/install/">kubo</a> installed and <code>ipfs daemon</code> running, <code>ipfs pin add &lt;root&gt;</code> fetches and keeps a copy. Pinning the metadata root is the single most useful thing you can do: it is 145 MB and it is the part that cannot be rebuilt from anything else. A hash proves a file is unaltered, but it will not tell you what the event was called.</p>
     <p>This page is on IPFS as well, index included, and still browses and searches if this host and the archive host stop answering. Open <a href="https://ipfs.everybadge.org/">ipfs.everybadge.org</a> or <a href="https://everybadge-org.ipns.inbrowser.link/">everybadge-org.ipns.inbrowser.link</a> in any browser, or <code>ipfs://everybadge.org</code> with an IPFS node. The DNS record <code>_dnslink.everybadge.org</code> names the current build. Each build is kept at <code>data.everybadge.org/site/&lt;cid&gt;.car</code> for <code>ipfs dag import</code>.</p>
     <p>A second, smaller copy is on Arweave, paid once and kept with no pinning: the metadata of every event, a 256 pixel image of every minted badge, 128 pixels for the rest, and the animated badges. It has its own search page at <a href="https://ardrive.net/vtRRJ7cBiMQ4RBYFaW2LMgFHpOYPug5BTAqghhg0JVY/">ardrive.net/vtRRJ7cB…JVY</a>, and any Arweave gateway serves the same id, <code>vtRRJ7cBiMQ4RBYFaW2LMgFHpOYPug5BTAqghhg0JVY</code>. Storage credits from <a href="https://ardrive.io/">ArDrive</a>.</p>

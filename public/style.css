@@ -37,6 +37,9 @@ body {
 }
 a { color: var(--link); text-decoration: none; }
 a:active { text-decoration: underline; }
+/* A link inside running text is told apart by its underline as well as its
+   colour: --link against --fg is under 3:1 (WCAG 1.4.1). */
+p a, .foot a { text-decoration: underline; }
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; }
 
 .head, .foot {
@@ -76,7 +79,7 @@ h2 { font-size: 1.2rem; margin: 2.5rem 0 .5rem; }
    --tile, and a { text-decoration: none } removed the other cue. Headings
    given programmatic focus after a view switch rely on :focus-visible, which
    shows a ring only after keyboard navigation. */
-a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+a:focus-visible, button:focus-visible, .roots:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
 .status { color: var(--mute); font-size: .875rem; min-height: 1.4em; margin: 0 0 1rem; }
 
 .grid {
