@@ -1,3 +1,5 @@
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mdws-org/everybadge/badge)](https://scorecard.dev/viewer/?uri=github.com/mdws-org/everybadge)
+
 # everybadge.org
 
 POAP shut down on 2026-08-03. This is the site for an archive of what it held: 197,577 events, with their metadata and their artwork.
@@ -45,4 +47,8 @@ Two events have no name in POAP's own metadata (81 and 146588); they show as "(u
 
 ## Security
 
-Report issues at https://github.com/mdws-org/everybadge/issues. There is nothing to log into and nothing is collected; the surface is the static shell and the CSP.
+Report a vulnerability privately through the Security tab of this repository ("Report a vulnerability"); `SECURITY.md` gives the scope and the checks that run in CI. There is nothing to log into and nothing is collected; the surface is the static shell and the CSP.
+
+## License
+
+The code in this repository is under the MIT license (`LICENSE`). The license does not cover the archive content that the repository holds: the badge artwork in `card/badges/` and in `public/card-1.png`, and the POAP event metadata in `public/top.json` and `tools/fixtures/`, keep the terms of their creators.
